@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<link rel="stylesheet" href="style.css">
+   
+<header class="header-wrap">
+  <div class="header-inner">
+
+    <!-- Logo -->
+    <a class="logo" href="#">
+      <div class="logo-mark">
+        <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 10C4 6.686 6.686 4 10 4s6 2.686 6 6-2.686 6-6 6-6-2.686-6-6z" stroke="white" stroke-width="1.5"/>
+          <circle cx="10" cy="10" r="2.5" fill="white"/>
+          <path d="M10 4V2M10 18v-2M4 10H2M18 10h-2" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="logo-text">hire<span>ly</span></span>
+    </a>
+
+    <!-- Navigation -->
+    <nav>
+      <a href="#">Find Jobs <span class="pill">New</span></a>
+      <a href="#">Companies</a>
+      <a href="#">Salaries</a>
+      <a href="#">Resources</a>
+    </nav>
+
+    <!-- Actions -->
+    <div class="header-actions">
+      <button class="btn-login">Sign in</button>
+      <button class="btn-post">Post a Job</button>
+    </div>
+
+  </div>
+</header>
+<section class="hirely-slider">
+  <div class="slider">
+    <div class="slide active">
+      <div class="slide-content">
+        <span class="tag">Hirely</span>
+        <h1>Find the right talent fast</h1>
+        <p>Hire skilled people for your business with a smooth, modern experience.</p>
+        
+
+    <a href="#contact" class="btn">Get Started</a>
+ 
+
+      </div>
+    </div>
+
+    <div class="slide">
+      <div class="slide-content">
+        <span class="tag">Hirely</span>
+        <h1>Built for smart hiring</h1>
+        <p>Simple, clean, and professional design with a dark blue style.</p>
+        <a href="#services" class="btn">Explore Services</a>
+      </div>
+    </div>
+
+    <div class="slide">
+      <div class="slide-content">
+        <span class="tag">Hirely</span>
+        <h1>Grow your team with confidence</h1>
+        <p>Connect with the people you need and keep hiring easy.</p>
+        <a href="#about" class="btn">Learn More</a>
+      </div>
+    </div>
+
+    <button class="nav prev" onclick="changeSlide(-1)">‹</button>
+    <button class="nav next" onclick="changeSlide(1)">›</button>
+
+    <div class="dots">
+      <span class="dot active" onclick="goToSlide(0)"></span>
+      <span class="dot" onclick="goToSlide(1)"></span>
+      <span class="dot" onclick="goToSlide(2)"></span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hirely-slider {
+    width: 100%;
+    min-height: 70vh;
+    background: salmon;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+
+  .slider {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    height: 520px;
+    overflow: hidden;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #083d2c, );
+    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    padding: 60px;
+    opacity: 0;
+    transform: translateX(100%);
+    transition: all 0.6s ease;
+    color: #ffffff;
+  }
+
+  .slide.active {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .slide-content {
+    max-width: 600px;
+  }
+
+  .tag {
+    display: inline-block;
+    margin-bottom: 18px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.12);
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 1.05;
+    margin: 0 0 16px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.6;
+    margin: 0 0 28px;
+    color: rgba(255,255,255,0.85);
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 14px 24px;
+    background: #4caf7d;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: 600;
+  }
+
+  .btn:hover {
+    background: #2f87f0;
+  }
+
+  .nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    font-size: 28px;
+    cursor: pointer;
+  }
+
+  .prev { left: 20px; }
+  .next { right: 20px; }
+
+  .dots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+  }
+
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.35);
+    cursor: pointer;
+  }
+
+  .dot.active {
+    background: #fff;
+  }
+
+  @media (max-width: 768px) {
+    .slider { height: 560px; }
+    .slide { padding: 30px; }
+    .nav { display: none; }
+  }
+</style>
+
+<script>
+  let currentSlide = 0;
+  const slides = document.querySelectorAll(".slide");
+  const dots = document.querySelectorAll(".dot");
+
+  function showSlide(index) {
+    slides.forEach((slide, i) => {
+      slide.classList.toggle("active", i === index);
+      dots[i].classList.toggle("active", i === index);
+    });
+    currentSlide = index;
+  }
+
+  function changeSlide(direction) {
+    let next = currentSlide + direction;
+    if (next >= slides.length) next = 0;
+    if (next < 0) next = slides.length - 1;
+    showSlide(next);
+  }
+
+  function goToSlide(index) {
+    showSlide(index);
+  }
+
+  setInterval(() => {
+    changeSlide(1);
+  }, 5000);
+</script>
+
+<section class="clinets sections">
+<h2>Trusted by legal companies worldwide</h2>
+<h3>We have thousand of job oppurtunites</h3>
+
+<div class="clients-logos">
+<img src="/logo1.png" alt="client 1">
+<img src="/logo2.png" alt="">
+<img src="/logo3.png" alt="">
+<img src="/logo4.png" alt="">
+<img src="/logo5.png" alt="">
+
+
+</div>
+</section>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hirely – Job Cards</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="hirely-wrap">
+
+  <div class="hirely-header">
+    
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterJobs('All', this)">All</button>
+      <button class="filter-btn" onclick="filterJobs('Remote', this)">Remote</button>
+      <button class="filter-btn" onclick="filterJobs('Full-time', this)">Full-time</button>
+      <button class="filter-btn" onclick="filterJobs('Part-time', this)">Part-time</button>
+    </div>
+  </div>
+
+  <div class="results-count" id="results-count">Showing 6 jobs</div>
+  <div class="jobs-grid" id="jobs-grid"></div>
+
+</div>
+
+<script>
+  const jobs = [
+    { id:1, title:"Senior Frontend Developer", company:"Stripe", logo:"ST", logoColor:"#E6F1FB", logoText:"#185FA5", location:"Remote", type:"Full-time", tags:["React","TypeScript","CSS"], salary:"$120k–$160k", posted:"2d ago", featured:true },
+    { id:2, title:"Product Designer", company:"Notion", logo:"NO", logoColor:"#EAF3DE", logoText:"#3B6D11", location:"New York, US", type:"Full-time", tags:["Figma","UI/UX","Design Systems"], salary:"$100k–$140k", posted:"1d ago", featured:false },
+    { id:3, title:"Backend Engineer", company:"Vercel", logo:"VC", logoColor:"#F1EFE8", logoText:"#5F5E5A", location:"Remote", type:"Full-time", tags:["Node.js","Go","PostgreSQL"], salary:"$130k–$170k", posted:"3d ago", featured:false },
+    { id:4, title:"Data Analyst", company:"Airbnb", logo:"AB", logoColor:"#FAEEDA", logoText:"#854F0B", location:"San Francisco", type:"Full-time", tags:["Python","SQL","Tableau"], salary:"$90k–$120k", posted:"5d ago", featured:false },
+    { id:5, title:"Content Writer", company:"HubSpot", logo:"HS", logoColor:"#FAECE7", logoText:"#993C1D", location:"Remote", type:"Part-time", tags:["SEO","Copywriting","Blog"], salary:"$40k–$60k", posted:"Today", featured:false },
+    { id:6, title:"DevOps Engineer", company:"Cloudflare", logo:"CF", logoColor:"#EEEDFE", logoText:"#534AB7", location:"Austin, TX", type:"Full-time", tags:["AWS","Kubernetes","CI/CD"], salary:"$140k–$180k", posted:"4d ago", featured:false }
+  ];
+
+  let saved = new Set();
+
+  function filterJobs(type, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filtered = type === 'All' ? jobs : jobs.filter(j => j.type === type || j.location.includes(type));
+    document.getElementById('results-count').textContent = `Showing ${filtered.length} job${filtered.length !== 1 ? 's' : ''}`;
+    renderCards(filtered);
+  }
+
+  function toggleSave(id) {
+    if (saved.has(id)) saved.delete(id); else saved.add(id);
+    document.querySelectorAll('.filter-btn.active')[0].click();
+  }
+
+  function renderCards(list) {
+    document.getElementById('jobs-grid').innerHTML = list.map(j => `
+      <div class="job-card${j.featured ? ' featured' : ''}">
+        <div class="card-top">
+          <div class="card-top-left">
+            <div class="company-logo" style="background:${j.logoColor};color:${j.logoText};">${j.logo}</div>
+            <div>
+              <div class="job-title">${j.title}</div>
+              <div class="company-name">${j.company}</div>
+            </div>
+          </div>
+          <div class="card-top-right">
+            ${j.featured ? '<span class="featured-badge">Featured</span>' : ''}
+            <button class="bookmark${saved.has(j.id) ? ' saved' : ''}" onclick="toggleSave(${j.id})">
+              <svg viewBox="0 0 16 16" fill="${saved.has(j.id) ? '#185FA5' : 'none'}" stroke="currentColor" stroke-width="1.5" width="18" height="18">
+                <path d="M3 2.5A1.5 1.5 0 0 1 4.5 1h7A1.5 1.5 0 0 1 13 2.5v12l-5-3-5 3V2.5z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="meta-row">
+          <span class="meta-pill">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" width="11" height="11">
+              <path d="M8 8.5A2.5 2.5 0 1 0 8 3.5a2.5 2.5 0 0 0 0 5z"/>
+              <path d="M13 8.5c0 4-5 7-5 7s-5-3-5-7a5 5 0 0 1 10 0z"/>
+            </svg>
+            ${j.location}
+          </span>
+          <span class="meta-pill">${j.type}</span>
+        </div>
+        <div class="tags-row">${j.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+        <div class="card-footer">
+          <span class="salary">${j.salary}</span>
+          <div class="footer-right">
+            <span class="posted">${j.posted}</span>
+            <button class="apply-btn" onclick="alert('Applying for: ${j.title} at ${j.company}')">Apply Now</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  renderCards(jobs);
+</script>
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hirely – Find Your Dream Job</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- Split Content Section -->
+<section class="split-section">
+
+  <!-- Left Side -->
+  <div class="split-left">
+    <span class="badge">🚀 #1 Job Platform</span>
+    <h1>Find Your <span class="highlight">Dream Job</span> Today</h1>
+    <p class="subtitle">Connect with top companies hiring right now. Thousands of opportunities across all industries — remote, hybrid, and on-site.</p>
+
+    <div class="stats-row">
+      <div class="stat">
+        <span class="stat-number">50k+</span>
+        <span class="stat-label">Jobs Posted</span>
+      </div>
+      <div class="divider"></div>
+      <div class="stat">
+        <span class="stat-number">12k+</span>
+        <span class="stat-label">Companies</span>
+      </div>
+      <div class="divider"></div>
+      <div class="stat">
+        <span class="stat-number">98%</span>
+        <span class="stat-label">Success Rate</span>
+      </div>
+    </div>
+
+    <div class="search-box">
+      <input type="text" placeholder="Job title, skill or company..." />
+      <button>Search Jobs</button>
+    </div>
+
+    <div class="tags-row">
+      <span class="tag-label">Popular:</span>
+      <span class="tag">React Developer</span>
+      <span class="tag">UI Designer</span>
+      <span class="tag">Data Analyst</span>
+      <span class="tag">Remote</span>
+    </div>
+  </div>
+
+  <!-- Right Side -->
+  <div class="split-right">
+    <div class="floating-card card-main">
+      <div class="card-logo" style="background:#E6F1FB; color:#185FA5;">G</div>
+      <div class="card-info">
+        <div class="card-title">UX Designer</div>
+        <div class="card-company">Google · Remote</div>
+      </div>
+      <span class="card-badge">New</span>
+    </div>
+
+    <div class="floating-card card-second">
+      <div class="card-logo" style="background:#EAF3DE; color:#3B6D11;">N</div>
+      <div class="card-info">
+        <div class="card-title">Frontend Engineer</div>
+        <div class="card-company">Netflix · Hybrid</div>
+      </div>
+      <span class="card-badge featured">Hot</span>
+    </div>
+
+    <div class="floating-card card-third">
+      <div class="card-logo" style="background:#EEEDFE; color:#534AB7;">S</div>
+      <div class="card-info">
+        <div class="card-title">Data Scientist</div>
+        <div class="card-company">Spotify · On-site</div>
+      </div>
+      <span class="card-badge">Hiring</span>
+    </div>
+
+    <div class="bubble bubble-one">👩‍💻 1,200 applied today</div>
+    <div class="bubble bubble-two">✅ 340 hired this week</div>
+
+    <div class="bg-circle circle-one"></div>
+    <div class="bg-circle circle-two"></div>
+  </div>
+
+</section>
+
+
+
+<section class="hero-slider">
+  
+  
+    
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- Brand Column -->
+    <div class="footer-brand">
+      <div class="footer-logo">hirely</div>
+      <p class="footer-desc">Pellentesque suscipit fringilla libero eu.</p>
+      <div class="footer-socials">
+        <a href="#">f</a>
+        <a href="#">in</a>
+        <a href="#">t</a>
+        <a href="#">yt</a>
+      </div>
+    </div>
+
+    <!-- Job Seekers & Employers Column -->
+    <div class="footer-col">
+      <h4>Job Seekers</h4>
+      <ul>
+        <li><a href="#">Success Stories</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+      <h4 style="margin-top: 1rem;">Employers</h4>
+      <ul>
+        <li><a href="#">Create Account</a></li>
+        <li><a href="#">Post a Job</a></li>
+        <li><a href="#">Employer Products</a></li>
+        <li><a href="#">Contact Sales</a></li>
+      </ul>
+    </div>
+
+    <!-- Jobs in City Column -->
+    <div class="footer-col">
+      <h4>Jobs in City</h4>
+      <ul>
+        <li><a href="#">Jobs in Karachi</a></li>
+        <li><a href="#">Jobs in Multan</a></li>
+        <li><a href="#">Jobs in Islamabad</a></li>
+        <li><a href="#">Jobs in Rawalpindi</a></li>
+        <li><a href="#">Jobs in Quetta</a></li>
+        <li><a href="#">Jobs in Bahawalpur</a></li>
+        <li><a href="#">Jobs in Gujrat</a></li>
+        <li><a href="#">Jobs in Sialkot</a></li>
+        <li><a href="#">Jobs in Sargodha</a></li>
+        <li><a href="#">Jobs in Hyderabad</a></li>
+      </ul>
+    </div>
+
+  <!-- Footer Bottom -->
+  <div class="footer-bottom">
+    <div class="footer-bottom-inner">
+      <p>Copyright © 2020 Hirely Ltd. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms and Conditions</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
